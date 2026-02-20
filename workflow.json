@@ -1,0 +1,116 @@
+{
+  "workflow": "slidesnap",
+  "name": "SlideSnap - YouTube Slide Extractor",
+  "description": "Extracts presentation slides from YouTube videos, deduplicates them, and organizes them into a downloadable PPT format.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "YouTube Video Link",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Slide Extraction Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6997dd986d697c9f3c2dacf6"
+    },
+    {
+      "id": "video_analyzer_agent",
+      "type": "Agent",
+      "label": "Video Analyzer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6997dd83d223b2279bfea0bd"
+    },
+    {
+      "id": "slide_dedup_agent",
+      "type": "Agent",
+      "label": "Slide Deduplication Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6997dd83d5fa166f311286f7"
+    },
+    {
+      "id": "slide_organizer_agent",
+      "type": "Agent",
+      "label": "Slide Organizer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6997dd83198ee3dea8b19984"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "PPT Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "manager_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "video_analyzer_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "slide_dedup_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "slide_organizer_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": {
+    "video_analyzer": {
+      "agent_id": "6997dd83d223b2279bfea0bd",
+      "name": "Video Analyzer Agent",
+      "role": "Video Analysis Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "type": "text",
+      "file_output": false
+    },
+    "slide_deduplication": {
+      "agent_id": "6997dd83d5fa166f311286f7",
+      "name": "Slide Deduplication Agent",
+      "role": "Slide Deduplication Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "type": "text",
+      "file_output": false
+    },
+    "slide_organizer": {
+      "agent_id": "6997dd83198ee3dea8b19984",
+      "name": "Slide Organizer Agent",
+      "role": "Slide Organization and PPT Structure Specialist",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "type": "text",
+      "file_output": false
+    },
+    "manager": {
+      "agent_id": "6997dd986d697c9f3c2dacf6",
+      "name": "Slide Extraction Coordinator",
+      "role": "Slide Extraction Workflow Coordinator",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "type": "file",
+      "file_output": true,
+      "managed_agents": [
+        "6997dd83d223b2279bfea0bd",
+        "6997dd83d5fa166f311286f7",
+        "6997dd83198ee3dea8b19984"
+      ]
+    }
+  }
+}

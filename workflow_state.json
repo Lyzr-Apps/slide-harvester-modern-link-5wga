@@ -1,0 +1,21 @@
+{
+  "agents": {
+    "video_analyzer": {
+      "agent_id": "6997dd83d223b2279bfea0bd",
+      "name": "Video Analyzer Agent"
+    },
+    "slide_deduplication": {
+      "agent_id": "6997dd83d5fa166f311286f7",
+      "name": "Slide Deduplication Agent"
+    },
+    "slide_organizer": {
+      "agent_id": "6997dd83198ee3dea8b19984",
+      "name": "Slide Organizer Agent"
+    },
+    "manager": {
+      "agent_id": "6997dd986d697c9f3c2dacf6",
+      "name": "Slide Extraction Coordinator"
+    }
+  },
+  "workflow": "slidesnap"
+}

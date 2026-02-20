@@ -1,0 +1,66 @@
+{
+  "agent_name": "Slide Extraction Coordinator",
+  "agent_id": "6997dd986d697c9f3c2dacf6",
+  "description": "Coordinates the end-to-end slide extraction workflow \u2014 routes the YouTube link to the video analyzer, passes candidate frames to deduplication, and sends unique slides to the organizer. Aggregates final output into a structured slide deck.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "presentation_title": "string",
+    "video_title": "string",
+    "video_duration": "string",
+    "total_slides": "number",
+    "sections": [
+      {
+        "section_name": "string",
+        "section_number": "number"
+      }
+    ],
+    "slides": [
+      {
+        "slide_number": "number",
+        "title": "string",
+        "contextual_note": "string",
+        "section": "string",
+        "timestamp": "string",
+        "content_type": "string",
+        "layout_hint": "string"
+      }
+    ],
+    "table_of_contents": "string",
+    "extraction_summary": "string"
+  },
+  "example_response": {
+    "presentation_title": "sample string",
+    "video_title": "sample string",
+    "video_duration": "sample string",
+    "total_slides": 0,
+    "sections": [
+      {
+        "section_name": "sample string",
+        "section_number": 0
+      }
+    ],
+    "slides": [
+      {
+        "slide_number": 0,
+        "title": "sample string",
+        "contextual_note": "sample string",
+        "section": "sample string",
+        "timestamp": "sample string",
+        "content_type": "sample string",
+        "layout_hint": "sample string"
+      }
+    ],
+    "table_of_contents": "sample string",
+    "extraction_summary": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
